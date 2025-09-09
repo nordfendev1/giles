@@ -12,8 +12,8 @@ namespace GILES
 	 * Metadata components are used to serialize and deserialize prefabs pointing
 	 * to AssetBundle or Resource folder objects.  Can also mark an object as an
 	 * instance asset, meaning the serializer will write all the components and
-	 * information necessary to rebuild the object on deserialization.  If asset 
-	 * is type AssetBundle or Resource it will be loaded from it's respective 
+	 * information necessary to rebuild the object on deserialization.  If asset
+	 * is type AssetBundle or Resource it will be loaded from it's respective
 	 * location.
 	 */
 	[DisallowMultipleComponent]
@@ -43,7 +43,8 @@ namespace GILES
 			bool modified = false;
 
 #if UNITY_EDITOR
-			if( PrefabUtility.GetPrefabType(this.gameObject) == PrefabType.Prefab && metadata.assetType != AssetType.Bundle )
+			// CHANGED: Replaced obsolete PrefabType check with the modern EditorUtility.IsPersistent.
+			if( EditorUtility.IsPersistent(this.gameObject) && metadata.assetType != AssetType.Bundle )
 			{
 				string path = AssetDatabase.GetAssetPath(this.gameObject);
 				string guid = AssetDatabase.AssetPathToGUID(path);

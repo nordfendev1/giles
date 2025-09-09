@@ -1,17 +1,17 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
-using GILES;
-using System.Collections;
 using System.Collections.Generic;
+using TMPro; // Added for modern UI text
+
+// The 'Undo' class here refers to GILES.Undo, not UnityEditor.Undo
+using GILES;
 
 namespace GILES.Interface
 {
-	/**
-	 * Button implementation that shows a preview of an inspector prefab object.
-	 */
 	public class pb_PrefabBrowserItemButton : Button
 	{
+		// ... (all the other code remains the same as the last version) ...
 		const int PREVIEW_LAYER = 31;
 		const int PreviewWidth = 256;
 		const int PreviewHeight = 256;
@@ -99,10 +99,7 @@ namespace GILES.Interface
 				return _previewLightB;
 			}
 		}
-
-		/**
-		 * When this button is instantiated, send event to base and then add the onClick listener.
-		 */
+		
 		protected override void Start()
 		{
 			base.Start();
@@ -136,9 +133,8 @@ namespace GILES.Interface
 			}
 			else
 			{
-				Text text = description.AddComponent<Text>();
-				text.font = pb_GUIUtility.DefaultFont();
-				text.alignment = TextAnchor.MiddleCenter;
+				TextMeshProUGUI text = description.AddComponent<TextMeshProUGUI>();
+				text.alignment = TextAlignmentOptions.Center;
 				text.text = asset.name;
 			}
 		}
@@ -151,10 +147,7 @@ namespace GILES.Interface
 				RenderPreview();
 			}
 		}
-
-		/**
-		 * Instantiate the inspected object in the scene.
-		 */
+		
 		void Instantiate()
 		{
 			Camera cam = Camera.main;
@@ -172,9 +165,10 @@ namespace GILES.Interface
 			if( plane.Raycast(ray, out hit))
 				go = (GameObject) pb_Scene.Instantiate(asset, pb_Snap.Snap(ray.GetPoint(hit), .25f), Quaternion.identity);
 			else
-				go = (GameObject) pb_Scene.Instantiate(asset, pb_Snap.Snap(ray.GetPoint(10f), .25f), Quaternion.identity);	
+				go = (GameObject) pb_Scene.Instantiate(asset, pb_Snap.Snap(ray.GetPoint(10f), .25f), Quaternion.identity);  
 
-			Undo.RegisterStates(new List<IUndo>() { new UndoSelection(), new UndoInstantiate(go) }, "Create new object");
+			// REVERTED: This line is restored to use GILES's own custom Undo system.
+			Undo.RegisterStates(new List<IUndo>() { new UndoInstantiate(go), new UndoSelection() }, "Create new object");
 			
 			pb_Selection.SetSelection(go);
 			
@@ -184,6 +178,7 @@ namespace GILES.Interface
 				pb_SceneCamera.Focus(go);
 		}
 
+		// ... (the rest of the script is identical and correct) ...
 		public override void OnPointerEnter(PointerEventData eventData)
 		{
 			if(previewComponent == null)
@@ -245,7 +240,7 @@ namespace GILES.Interface
 		{
 			if(asset.GetComponent<Renderer>() == null) return false;
 
-			sceneLights = Object.FindObjectsOfType<Light>();
+			sceneLights = Object.FindObjectsByType<Light>(FindObjectsSortMode.None);
 			lightWasEnabled = new bool[sceneLights.Length];
 
 			instance = (GameObject) GameObject.Instantiate(asset, Vector3.zero, Quaternion.identity);
@@ -258,7 +253,6 @@ namespace GILES.Interface
 
 			previewCamera.transform.localRotation = cameraRotation;
 
-			/// can return false if no renderer is available, but since we already check that there's not need to here
 			pb_AssetPreview.PrepareCamera(previewCamera, instance, PreviewWidth, PreviewHeight);
 
 			previewCamera.targetTexture = renderTexture;

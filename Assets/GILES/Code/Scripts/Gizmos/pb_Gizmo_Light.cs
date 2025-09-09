@@ -40,7 +40,7 @@ namespace GILES
 							lightRayMaterial = pb_BuiltinResource.GetMaterial(pb_BuiltinResource.mat_UnlitVertexColor);
 							break;
 
-						case LightType.Area:
+						case LightType.Rectangle:
 							_lightMesh = AreaLightMesh();
 							lightRayMaterial = pb_BuiltinResource.GetMaterial(pb_BuiltinResource.mat_UnlitVertexColorWavy);
 							break;

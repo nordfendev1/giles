@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System.Collections;
 using GILES.Interface;
+using TMPro; // CHANGED: Added TextMeshPro namespace
 
 namespace GILES
 {
@@ -35,17 +36,17 @@ namespace GILES
 
 		protected GameObject tooltip_label = null;
 
-		public virtual void OnPointerClick(PointerEventData eventData) 
+		public virtual void OnPointerClick(PointerEventData eventData)
 		{
 			UpdateTooltip();
 		}
 
-		public virtual void OnPointerEnter(PointerEventData eventData) 
+		public virtual void OnPointerEnter(PointerEventData eventData)
 		{
 			ShowTooltip();
 		}
 
-		public virtual void OnPointerExit(PointerEventData eventData) 
+		public virtual void OnPointerExit(PointerEventData eventData)
 		{
 			HideTooltip();
 		}
@@ -57,9 +58,14 @@ namespace GILES
 			if( !string.IsNullOrEmpty(description) )
 			{
 				tooltip_label = pb_GUIUtility.CreateLabel(description);
-				float width = tooltip_label.GetComponent<Text>().preferredWidth;
+
+                // CHANGED: Switched from 'Text' to 'TextMeshProUGUI'
+				var textComponent = tooltip_label.GetComponent<TextMeshProUGUI>();
+				float width = textComponent.preferredWidth;
 				tooltip_label.GetComponent<RectTransform>().sizeDelta = new Vector2(width, 30f);
-				tooltip_label.transform.SetParent( GameObject.FindObjectOfType<Canvas>().transform );
+
+                // CHANGED: Replaced obsolete FindObjectOfType with FindAnyObjectByType
+				tooltip_label.transform.SetParent( FindAnyObjectByType<Canvas>().transform );
 
 				if(transform.position.x + width < Screen.width)
 					tooltip_label.transform.position = new Vector3(transform.position.x + width * .5f, transform.position.y - 30f, 0f);
@@ -78,7 +84,8 @@ namespace GILES
 				}
 				else
 				{
-					tooltip_label.GetComponent<Text>().text = tooltip;
+                    // CHANGED: Switched from 'Text' to 'TextMeshProUGUI'
+					tooltip_label.GetComponent<TextMeshProUGUI>().text = tooltip;
 				}
 			}
 		}

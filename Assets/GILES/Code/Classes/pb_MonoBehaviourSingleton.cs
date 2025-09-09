@@ -2,89 +2,80 @@ using UnityEngine;
 
 namespace GILES
 {
-	/**
-	 * A singleton implementation for MonoBehaviours.
-	 */
+	/// <summary>
+	/// A modernized, more performant singleton implementation for MonoBehaviours.
+	/// </summary>
 	public class pb_MonoBehaviourSingleton<T> : MonoBehaviour where T : MonoBehaviour
 	{
-		/// The actual instance of this type.
-		private static MonoBehaviour _instance;
+		// The single, static instance of this class, correctly typed.
+		private static T _instance;
 
-		/// Override to maintain an instance of this object across level loads.
-		public virtual bool dontDestroyOnLoad { get { return false; } }
-
-		/**
-		 * Called when an instance is initialized due to no previous instance found.  Use this to
-		 * initialize any resources this singleton requires (eg, if this is a gui item or prefab,
-		 * build out the hierarchy in here or instantiate stuff).
-		 */
-		protected virtual void Initialize() {}
-
-		/**
-		 * Get an instance to this MonoBehaviour.  Always returns a valid object.
-		 * \sa nullableInstance
-		 */
+		/// <summary>
+		/// Gets the singleton instance. It's safer to ensure this object exists in your scene.
+		/// </summary>
 		public static T instance
 		{
 			get
 			{
-				if(_instance == null)
+				if (_instance == null)
 				{
-					// first search the scene for an instance
-					T[] scene = FindObjectsOfType<T>();
+					// Find the instance in the scene only if it hasn't been set yet.
+					// This avoids the performance hit of searching every time.
+					_instance = FindAnyObjectByType<T>();
 
-					if(scene != null && scene.Length > 0)
+					if (_instance == null)
 					{
-						_instance = scene[0];
-
-						for(int i = 1; i < scene.Length; i++)
-						{
-							pb_ObjectUtility.Destroy(scene[i]);
-						}
+						// Auto-creating is kept for functionality but logs a warning
+						// because it's better to place singletons in the scene manually.
+						Debug.LogWarning($"[Singleton] No instance of {typeof(T).Name} found, creating one automatically. Consider adding it to the scene manually.");
+						GameObject go = new GameObject(typeof(T).Name + " (Auto-created Singleton)");
+						_instance = go.AddComponent<T>();
 					}
-					else
-					{
-						GameObject go = new GameObject();
-						string type_name = typeof(T).ToString();
-						int i = type_name.LastIndexOf('.') + 1;
-						go.name = (i > 0 ? type_name.Substring(i) : type_name) + " Singleton";
-						T inst = go.AddComponent<T>();
-						pb_MonoBehaviourSingleton<T> cast = inst as pb_MonoBehaviourSingleton<T>;
-						if(cast != null) cast.Initialize();
-						_instance = (MonoBehaviour) inst;
-					}
-
-					if(((pb_MonoBehaviourSingleton<T>)_instance).dontDestroyOnLoad)
-						Object.DontDestroyOnLoad(_instance.gameObject);
 				}
-
-				return (T) _instance;
+				return _instance;
 			}
 		}
 
-		/**
-		 * Return the instance if it has been initialized, null otherwise.
-		 */
-		public static T nullableInstance
-		{
-			get { return (T) _instance; }
-		}
+		/// <summary>
+		/// Gets the singleton instance if it exists, otherwise returns null.
+		/// </summary>
+		public static T nullableInstance => _instance;
 
-		/**
-		 * If overriding, be sure to call base.Awake().
-		 */
+		/// <summary>
+		/// Override to maintain an instance of this object across scene loads.
+		/// </summary>
+		public virtual bool dontDestroyOnLoad => false;
+
+		/// <summary>
+		/// Called when an instance is initialized.
+		/// </summary>
+		protected virtual void Initialize() { }
+
+		/// <summary>
+		/// The Awake method handles the core singleton logic to ensure only one instance exists.
+		/// </summary>
 		protected virtual void Awake()
 		{
-			if(_instance == null)
+			if (_instance == null)
 			{
-				_instance = this;
+				// This is the first and only instance.
+				_instance = this as T;
 
-				if(((pb_MonoBehaviourSingleton<T>)_instance).dontDestroyOnLoad)
-					Object.DontDestroyOnLoad(_instance.gameObject);
+				if (dontDestroyOnLoad)
+				{
+					DontDestroyOnLoad(gameObject);
+				}
+
+				// Call the custom initialization hook.
+				Initialize();
 			}
-			else
+			else if (_instance != this)
 			{
-				pb_ObjectUtility.Destroy(this.gameObject);
+				// If an instance already exists and it's not this one, destroy this duplicate.
+				Debug.LogWarning($"[Singleton] Another instance of {typeof(T).Name} exists. Destroying this duplicate.");
+				// Note: Using the original project's Destroy utility if available.
+				// If pb_ObjectUtility is not available, replace with Destroy(gameObject).
+				pb_ObjectUtility.Destroy(gameObject);
 			}
 		}
 	}
