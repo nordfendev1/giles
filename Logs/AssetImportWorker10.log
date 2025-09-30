@@ -1,0 +1,457 @@
+Using pre-set license
+Built from '6000.1/staging' branch; Version is '6000.1.9f1 (ed7b183fd33d) revision 15563544'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26100) 64bit Professional' Language: 'en' Physical Memory: 29525 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1, IsPro: 1
+Date: 2025-09-30T14:11:33Z
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.1.9f1\Editor\Unity.exe
+-adb2
+-batchMode
+-noUpm
+-name
+AssetImportWorker10
+-projectPath
+C:/Users/nordfen/unity/giles
+-logFile
+Logs/AssetImportWorker10.log
+-srvPort
+50321
+-job-worker-count
+7
+-background-job-worker-count
+8
+-gc-helper-count
+1
+-name
+AssetImport
+Successfully changed project path to: C:/Users/nordfen/unity/giles
+C:/Users/nordfen/unity/giles
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gfx=262144"
+Player connection [29256]  Target information:
+
+Player connection [29256]  * "[IP] 10.5.183.30 [Port] 0 [Flags] 2 [Guid] 4117543280 [EditorId] 4117543280 [Version] 1048832 [Id] WindowsEditor(7,NucBox_k11) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [29256] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [29256] Host joined alternative multi-casting on [225.0.0.222:34997]...
+JobSystem: Creating JobQueue using job-worker-count value 7
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 0.19 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.1.9f1 (ed7b183fd33d)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.1.9f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/nordfen/unity/giles/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:         Direct3D 12 [level 12.1]
+    Renderer:        AMD Radeon 780M Graphics (ID=0x1900)
+    Vendor:          ATI
+    VRAM:            14762 MB
+    App VRAM Budget: 16974 MB
+    Driver:          32.0.11029.1008
+    Unified Memory Architecture
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.1.9f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.1.9f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.1.9f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56324
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.1.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.001494 seconds.
+- Loaded All Assemblies, in  0.323 seconds
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.301 seconds
+Domain Reload Profiling: 623ms
+	BeginReloadAssembly (107ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (33ms)
+	RebuildNativeTypeToScriptingClass (11ms)
+	initialDomainReloadingComplete (37ms)
+	LoadAllAssembliesAndSetupDomain (134ms)
+		LoadAssemblies (105ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (132ms)
+			TypeCache.Refresh (131ms)
+				TypeCache.ScanAssembly (121ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (0ms)
+	FinalizeReload (302ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (267ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (42ms)
+			SetLoadedEditorAssemblies (3ms)
+			BeforeProcessingInitializeOnLoad (53ms)
+			ProcessInitializeOnLoadAttributes (121ms)
+			ProcessInitializeOnLoadMethodAttributes (48ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+========================================================================
+Worker process is ready to serve import requests
+Import Worker Mode flag is 0x00
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.380 seconds
+Refreshing native plugins compatible for Editor in 0.17 ms, found 0 plugins.
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.340 seconds
+Domain Reload Profiling: 719ms
+	BeginReloadAssembly (150ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (6ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (35ms)
+	RebuildCommonClasses (32ms)
+	RebuildNativeTypeToScriptingClass (10ms)
+	initialDomainReloadingComplete (32ms)
+	LoadAllAssembliesAndSetupDomain (155ms)
+		LoadAssemblies (187ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (44ms)
+			TypeCache.Refresh (33ms)
+				TypeCache.ScanAssembly (25ms)
+			BuildScriptInfoCaches (7ms)
+			ResolveRequiredComponents (2ms)
+	FinalizeReload (340ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (253ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (1ms)
+			SetLoadedEditorAssemblies (3ms)
+			BeforeProcessingInitializeOnLoad (61ms)
+			ProcessInitializeOnLoadAttributes (158ms)
+			ProcessInitializeOnLoadMethodAttributes (27ms)
+			AfterProcessingInitializeOnLoad (3ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (7ms)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Refreshing native plugins compatible for Editor in 0.14 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 33 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 1282 unused Assets / (381.6 KB). Loaded Objects now: 1816.
+Memory consumption went from 72.6 MB to 72.3 MB.
+Total: 3.523500 ms (FindLiveObjects: 0.153100 ms CreateObjectMapping: 0.033200 ms MarkObjects: 2.931700 ms  DeleteObjects: 0.404100 ms)
+
+========================================================================
+Received Import Request.
+  Time since last request: 25511.010303 seconds.
+  path: Assets/GILES/Resources/Required/Gizmos/EnemySpawn.mat
+  artifactKey: Guid(caa913e69f9c5dc45aed00eb3b71702d) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/Gizmos/EnemySpawn.mat using Guid(caa913e69f9c5dc45aed00eb3b71702d) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '58b6463689bad06d3264d9b4aceb8963') in 0.1041737 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 2
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/GILES/Resources/Required/Image/OrbitView.png
+  artifactKey: Guid(f0f05ebc4a8d74406909d0609d96682c) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/Image/OrbitView.png using Guid(f0f05ebc4a8d74406909d0609d96682c) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'faf6922532301f15811a03ed3168cc32') in 0.0526766 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/GILES/Code/Classes/Serialization/Converters/pb_VectorConverter.cs
+  artifactKey: Guid(4316c626839d8544cbef446bf22f1119) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Classes/Serialization/Converters/pb_VectorConverter.cs using Guid(4316c626839d8544cbef446bf22f1119) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'e4fa24220220ca7863ff0e9712052e1b') in 0.018895 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000072 seconds.
+  path: Assets/GILES/Code/Classes/Serialization/Converters/pb_ContractResolver.cs
+  artifactKey: Guid(18701e84ca8d5424e9f3094652923b56) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Classes/Serialization/Converters/pb_ContractResolver.cs using Guid(18701e84ca8d5424e9f3094652923b56) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'db5379c6a6062c39dbe4b21e80555f9a') in 0.0142069 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000045 seconds.
+  path: Assets/GILES/Resources/Required/Image/ZoomView.png
+  artifactKey: Guid(33f6a381fb99640e9bae261d005c3110) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/Image/ZoomView.png using Guid(33f6a381fb99640e9bae261d005c3110) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '8547cf9f12efd63d5fb12316283c7643') in 0.0177275 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/GILES/Code/Classes/Serialization/Converters/pb_MatrixConverter.cs
+  artifactKey: Guid(3f0461e0fa8200e4c9a44578e3bc7813) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Classes/Serialization/Converters/pb_MatrixConverter.cs using Guid(3f0461e0fa8200e4c9a44578e3bc7813) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '9e3235d0326ea9b79ff99abb19e16ece') in 0.0144604 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000064 seconds.
+  path: Assets/GILES/Code/Classes/Serialization/Converters/pb_ObjectContainerConverter.cs
+  artifactKey: Guid(c7437ccb8c3ea1f469be45487796ba04) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Classes/Serialization/Converters/pb_ObjectContainerConverter.cs using Guid(c7437ccb8c3ea1f469be45487796ba04) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '3b8d627f549e630d6e3f6d969a249560') in 0.0146824 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000086 seconds.
+  path: Assets/GILES/Code/Classes/Serialization/Built-in Component/pb_CameraComponent.cs
+  artifactKey: Guid(a7a31b8b906c93047b5a67ec693c445b) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Classes/Serialization/Built-in Component/pb_CameraComponent.cs using Guid(a7a31b8b906c93047b5a67ec693c445b) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'dc4e8f5e2ca81e4541af781df983092b') in 0.0127969 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000030 seconds.
+  path: Assets/GILES/Code/Classes/GUI/Component Editors/pb_MeshRendererEditor.cs
+  artifactKey: Guid(2805e7a81e2b64345ad58c3fb8d8eb7f) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Classes/GUI/Component Editors/pb_MeshRendererEditor.cs using Guid(2805e7a81e2b64345ad58c3fb8d8eb7f) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'a5d081bc75fd4f9a7ed930b1ba50a3f4') in 0.0130401 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000182 seconds.
+  path: Assets/GILES/Code/Classes/GUI/Type Inspectors/pb_QuaternionInspector.cs
+  artifactKey: Guid(f9100820c1f2a3843b104b0601e477a9) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Classes/GUI/Type Inspectors/pb_QuaternionInspector.cs using Guid(f9100820c1f2a3843b104b0601e477a9) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '0af9fd6093c9f36b99f5e3c38162fe24') in 0.0141277 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000055 seconds.
+  path: Assets/GILES/Code/Classes/GUI/Type Inspectors/pb_EnumInspector.cs
+  artifactKey: Guid(67812796908e36449bb8f8f7c62a32b4) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Classes/GUI/Type Inspectors/pb_EnumInspector.cs using Guid(67812796908e36449bb8f8f7c62a32b4) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '68f9bcba2c66b34d0aa4d1d6ca731ac7') in 0.0140608 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/TextMesh Pro/Sprites/EmojiOne.png
+  artifactKey: Guid(dffef66376be4fa480fb02b19edbe903) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Sprites/EmojiOne.png using Guid(dffef66376be4fa480fb02b19edbe903) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '8dff3201b11a43949ee3a48ff370ba62') in 0.0198251 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/GILES/GUI/Sprites/Panel_Flat_RoundedUpperLeft_22pxRadius.png
+  artifactKey: Guid(b7cc3e3f0f18b734ea8a3d5f9cfd2aa6) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/GUI/Sprites/Panel_Flat_RoundedUpperLeft_22pxRadius.png using Guid(b7cc3e3f0f18b734ea8a3d5f9cfd2aa6) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'c50618a34520fa5d26c938117c283e46') in 0.0239037 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/GILES/Shader/UnlitVertexColorWavy.shader
+  artifactKey: Guid(773cf14c5c1d9224f8125e3d565b690d) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Shader/UnlitVertexColorWavy.shader using Guid(773cf14c5c1d9224f8125e3d565b690d) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '4bb9a74949406cc17e39a4018b4037f3') in 0.0168667 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/GILES/Code/Classes/pb_AssetPreview.cs
+  artifactKey: Guid(fc7b508848003df43b3910965e6582cd) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Classes/pb_AssetPreview.cs using Guid(fc7b508848003df43b3910965e6582cd) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '86f9d2ba59b627a1e6f557ad1c71a3e9') in 0.0189591 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000042 seconds.
+  path: Assets/GILES/Code/Classes/pb_SceneEditor.cs
+  artifactKey: Guid(23d1a3e26b127a442a22b5f1595f5de0) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Classes/pb_SceneEditor.cs using Guid(23d1a3e26b127a442a22b5f1595f5de0) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'a2629c0c5ac99b2ec156183d9c0a133e') in 0.0202027 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000154 seconds.
+  path: Assets/GILES/Prefab/Level Editor Base.prefab
+  artifactKey: Guid(90cb4cc3d86829c4b8fc234910d15b4a) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Prefab/Level Editor Base.prefab using Guid(90cb4cc3d86829c4b8fc234910d15b4a) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '6d985c198a0c1b129a8f59ae7109fc94') in 0.0614177 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 12
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/GILES/Code/Scripts/GUI/pb_GUIStyleApplier.cs
+  artifactKey: Guid(27dd37aa829c58149871121261bb164c) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Scripts/GUI/pb_GUIStyleApplier.cs using Guid(27dd37aa829c58149871121261bb164c) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '6327f09a45139acd5b93296df857c8f9') in 0.014117 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000027 seconds.
+  path: Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt
+  artifactKey: Guid(381dcb09d5029d14897e55f98031fca5) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt using Guid(381dcb09d5029d14897e55f98031fca5) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '3adbd5d0a8ac3f901c29606cf59e1714') in 0.0258753 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/Resources/Level Editor Prefabs/Test 3.prefab
+  artifactKey: Guid(840d87cdda259ac4793d25f9de875c94) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Resources/Level Editor Prefabs/Test 3.prefab using Guid(840d87cdda259ac4793d25f9de875c94) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'b84f131fd8c09c2753f462a4f6a9b0b9') in 0.026255 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 7
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000039 seconds.
+  path: Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc
+  artifactKey: Guid(d930090c0cd643c7b55f19a38538c162) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc using Guid(d930090c0cd643c7b55f19a38538c162) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'f03841773894e91977eb3847aad91fd0') in 0.0256784 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000073 seconds.
+  path: Assets/GILES/Resources/Required/Gizmos/Texture/Icon_FlatWhite_CheckBox-Checked.png
+  artifactKey: Guid(d80e4e534c1958e4fb0a82747956155d) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/Gizmos/Texture/Icon_FlatWhite_CheckBox-Checked.png using Guid(d80e4e534c1958e4fb0a82747956155d) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '246e33df358d340ac0cabdfd9ed04786') in 0.021643 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/GILES/Resources/Required/Gizmos/Texture/Light.png
+  artifactKey: Guid(6873f709d9dc9e24dafef37494201118) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/Gizmos/Texture/Light.png using Guid(6873f709d9dc9e24dafef37494201118) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '2500fb1bd9e6821615c1a655aa94e5c7') in 0.0290801 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/GILES/Code/Scripts/GUI/Toolbar/pb_UndoButton.cs
+  artifactKey: Guid(370a3f6b5d9304a4a95756f33f15f1e0) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Scripts/GUI/Toolbar/pb_UndoButton.cs using Guid(370a3f6b5d9304a4a95756f33f15f1e0) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '037e0a9a1492f79e17d303338dab0030') in 0.0135269 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000050 seconds.
+  path: Assets/GILES/Resources/Required/Gizmos/Texture/Icon_FlatWhite_Redo.png
+  artifactKey: Guid(9aeb84c1127a4e548a4681db2f48c9b4) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/Gizmos/Texture/Icon_FlatWhite_Redo.png using Guid(9aeb84c1127a4e548a4681db2f48c9b4) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '5e3c608c443a2e16fecae6e60dc756f0') in 0.0218969 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000029 seconds.
+  path: Assets/GILES/Resources/Required/Gizmos/Texture/Icon_FlatWhite_SunLight.png
+  artifactKey: Guid(454672f3957b96d41a123a41ba18385c) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/Gizmos/Texture/Icon_FlatWhite_SunLight.png using Guid(454672f3957b96d41a123a41ba18385c) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'b5a2327deab768b844b3bde0f8431409') in 0.0226092 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/GILES/Resources/Required/Handles/Material/HandleOpaqueMaterial.mat
+  artifactKey: Guid(81e78b092bb97db4abbe461562e84a09) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/Handles/Material/HandleOpaqueMaterial.mat using Guid(81e78b092bb97db4abbe461562e84a09) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '4cbedbfdc425e4164292419cd464646d') in 0.0149888 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000068 seconds.
+  path: Assets/GILES/Resources/Required/Handles/Mesh/Cube.asset
+  artifactKey: Guid(206d2a2fafa831d46bc39c2cb00ce395) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/Handles/Mesh/Cube.asset using Guid(206d2a2fafa831d46bc39c2cb00ce395) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'c7ec39ca8edf19ddec049872104fa11b') in 0.0153291 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/GILES/Code/Scripts/GUI/Toolbar/pb_ScaleToolButton.cs
+  artifactKey: Guid(49cf769319e0f7440a1ecbb2430e0a82) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Code/Scripts/GUI/Toolbar/pb_ScaleToolButton.cs using Guid(49cf769319e0f7440a1ecbb2430e0a82) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'f801731fd61c3199ddb31df93b58a737') in 0.0140052 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000084 seconds.
+  path: Assets/GILES/Resources/Required/GUI/TypeInspector/Enum Field.prefab
+  artifactKey: Guid(555ffab5334e21e439e77cb4999102dc) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/GUI/TypeInspector/Enum Field.prefab using Guid(555ffab5334e21e439e77cb4999102dc) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '1f0381be7844beb5b07ef09ba7a5b3e0') in 0.0286992 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 21
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/GILES/Resources/Required/Font/archivo-black/SIL Open Font License.txt
+  artifactKey: Guid(d5b8171fe9daedd4cb4c9471ef515d79) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/Font/archivo-black/SIL Open Font License.txt using Guid(d5b8171fe9daedd4cb4c9471ef515d79) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'f6f872d6aec3460596e2f5b5e8bed14a') in 0.0227269 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000046 seconds.
+  path: Assets/GILES/Resources/Required/Handles/Material/HandleRotateMaterial.mat
+  artifactKey: Guid(dddf03d459732ca42872604edc0e893a) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/Handles/Material/HandleRotateMaterial.mat using Guid(dddf03d459732ca42872604edc0e893a) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: '517961ab289e68bdb008d1cf4929bfb1') in 0.0155868 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000051 seconds.
+  path: Assets/GILES/Resources/Required/GUI/Icons/check.png
+  artifactKey: Guid(cb0da2ff9ce70ba4c9230b217a97777b) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/GILES/Resources/Required/GUI/Icons/check.png using Guid(cb0da2ff9ce70ba4c9230b217a97777b) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'da6cb7f282e5cbff0686fd84d62847d5') in 0.0224407 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+Editor requested this worker to shutdown with reason: Scaling down because of idle timeout
+AssetImportWorker is now disconnected from the server
+Process exiting
+Exiting without the bug reporter. Application will terminate with return code 0

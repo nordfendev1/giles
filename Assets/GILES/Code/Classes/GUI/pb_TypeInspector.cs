@@ -161,6 +161,8 @@ namespace GILES.Interface
 
 		public static readonly Color InputField_BackgroundColor = new Color(.32f, .32f, .32f, .8f);
 		public static readonly Color InputField_TextColor = Color.white;
+		public static readonly int FontSize = 40;
+		public const TextAnchor DefaultTextAlignment = TextAnchor.MiddleLeft;
 		public const int InputField_MinHeight = 30;
 
 		virtual public bool useDefaultSkin { get { return true; } }
@@ -168,22 +170,53 @@ namespace GILES.Interface
 		/**
 		 * Iterates the type inspector hierarchy and applies default skin stuff (like image, font colors, etc)
 		 */
+
 		public void ApplyDefaultSkin()
 		{
-			foreach(InputField inputField in gameObject.GetComponentsInChildren<InputField>())
+			// InputFields
+			foreach (InputField inputField in gameObject.GetComponentsInChildren<InputField>())
 			{
 				LayoutElement layoutElement = inputField.gameObject.DemandComponent<LayoutElement>();
-				layoutElement.minHeight = 30f;
-				inputField.textComponent.color = InputField_TextColor;
+				layoutElement.minHeight = 100f;
 			}
 
-			foreach(Button button in gameObject.GetComponentsInChildren<Button>())
+			// Buttons
+			foreach (Button button in gameObject.GetComponentsInChildren<Button>())
 			{
 				LayoutElement layoutElement = button.gameObject.DemandComponent<LayoutElement>();
-				layoutElement.minHeight = 30f;
-				button.GetComponentInChildren<Text>().color = InputField_TextColor;
+				layoutElement.minHeight = 100f;
+			}
+
+			// Toggles
+			foreach (Toggle toggle in gameObject.GetComponentsInChildren<Toggle>())
+			{
+				LayoutElement layoutElement = toggle.gameObject.DemandComponent<LayoutElement>();
+				layoutElement.minHeight = 100f;
+				foreach (RectTransform child in toggle.gameObject.GetComponentsInChildren<RectTransform>())
+				{
+					child.sizeDelta = new Vector2(100f, 100f);
+					child.pivot = new Vector2(1f, child.pivot.y);
+					child.anchorMin = new Vector2(1f, child.anchorMin.y);
+					child.anchorMax = new Vector2(1f, child.anchorMax.y);
+					child.anchoredPosition = Vector2.zero; 
+				}
+			}
+
+			// Any other Texts (labels, headers, etc.)
+			foreach (Text txt in gameObject.GetComponentsInChildren<Text>())
+			{
+				if (txt != null)
+				{
+					LayoutElement layoutElement = txt.gameObject.DemandComponent<LayoutElement>();
+					layoutElement.minHeight = 100f;
+
+					txt.color = InputField_TextColor;
+					txt.fontSize = FontSize;
+					txt.alignment = DefaultTextAlignment;
+				}
 			}
 		}
+
 
 		/// Delegate to be invoked by type inspector when updating the internally stored value.  Passes the index corresponding
 		/// to a collection that this object belongs to.

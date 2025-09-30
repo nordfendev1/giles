@@ -13,7 +13,7 @@ namespace GILES
 #region Member
 
 		/// If true, handles will operate in global space.
-		private bool global = true;
+		private bool global = false;
 		
 		/// Used to simplify handle transformations for multiple selection movements
 		private Transform _mTransform;

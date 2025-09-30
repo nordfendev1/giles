@@ -40,7 +40,7 @@ namespace GILES.Interface
 		public static Font DefaultFont()
 		{
 			if(_defaultFont == null)
-				_defaultFont = (Font) Resources.GetBuiltinResource(typeof(Font), "Arial.ttf");
+				_defaultFont = (Font) Resources.GetBuiltinResource(typeof(Font), "LegacyRuntime.ttf");
 
 			return _defaultFont;
 		}
@@ -97,7 +97,8 @@ namespace GILES.Interface
 			field.text = temp; //This removes the UnityEngine. Prefix from the Inspector.
 			//field.text = text;
 			field.font = pb_GUIUtility.DefaultFont();
-			go.AddComponent<LayoutElement>().minHeight = 24;
+			field.fontSize = 55;
+			go.AddComponent<LayoutElement>().minHeight = 150;
 			field.alignment = TextAnchor.MiddleLeft;
 			return go;
 		}

@@ -35,7 +35,10 @@ namespace GILES.Interface
 				if(typeInspector == null)
 					continue;
 
-				IEnumerable<Attribute> typeAttribs = (IEnumerable<Attribute>) typeInspector.GetType().GetCustomAttributes(true);
+				IEnumerable<Attribute> typeAttribs = typeInspector.GetType()
+																.GetCustomAttributes(true)
+																.OfType<Attribute>();
+
 				inspectorLookup.Add(typeAttribs.Where(x => x != null && x is pb_TypeInspectorAttribute).Cast<pb_TypeInspectorAttribute>(), go);
 			}
 		}
@@ -108,9 +111,9 @@ EXACT_TYPE_INSPECTOR_FOUND:
 
 			inspector = pb_InspectorResolver.GetInspector(type);
 
-			if(inspector != null)
+			if (inspector != null)
 			{
-				if(property != null)
+				if (property != null)
 					inspector.Initialize(target, property);
 				else
 					inspector.Initialize(target, field);

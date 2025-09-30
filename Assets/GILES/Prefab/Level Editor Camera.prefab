@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 11405648}
   m_Layer: 0
   m_Name: Level Editor Camera
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -114,4 +114,5 @@ MonoBehaviour:
   orbitSpeed: 7
   scrollModifier: 100
   zoomSpeed: 0.1
+  cam: {fileID: 0}
   plane: {fileID: 0}

@@ -121,7 +121,7 @@ namespace GILES
 			if(original.transform.parent != null)
 				go.transform.SetParent(original.transform.parent);
 			else
-				go.transform.parent = instance.transform;
+				go.transform.SetParent(instance.transform, false);
 
 			pb_EditorComponentAttribute.StripEditorComponents(go);
 

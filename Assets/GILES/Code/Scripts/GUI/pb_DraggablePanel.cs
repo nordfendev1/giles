@@ -25,7 +25,7 @@ namespace GILES.Interface
 			{
 				Debug.LogWarning("Window parent is null, cannot drag a null window.");
 				return;
-			}
+			} 
 
 			if(screenRect.Contains(eventData.position))
 				windowParent.position += (Vector3) eventData.delta;

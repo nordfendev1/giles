@@ -75,48 +75,50 @@ namespace GILES.Interface
 		{
 			ClearInspector();
 
-			if(go == null)
+			if (go == null)
 				return;
 
-			foreach(Component component in go.GetComponents<Component>())
+			foreach (Component component in go.GetComponents<Component>())
 			{
-				if(	component == null ||
+				if (component == null ||
 					userIgnoredTypes.Contains(component.GetType()) ||
 					pb_Reflection.HasIgnoredAttribute(component.GetType()) ||
 					System.Attribute.GetCustomAttribute(component.GetType(), typeof(pb_InspectorIgnoreAttribute)) != null ||
 					(!showUnityComponents && pb_Config.IgnoredComponentsInInspector.Contains(component.GetType())))
 					continue;
 
-                string panelLabelTitleString = component.GetType().ToString();
+				string panelLabelTitleString = component.GetType().ToString();
 
-                //check if the component has the custom inspector name attribute
-                if (component.GetType().GetCustomAttributes(typeof(pb_InspectorNameAttribute), true).Length > 0)
-                {
-                    //get first instance of the attribute.
-                    pb_InspectorNameAttribute attr = (pb_InspectorNameAttribute)component.GetType().GetCustomAttributes(typeof(pb_InspectorNameAttribute), true)[0];
+				//check if the component has the custom inspector name attribute
+				var attrs = component.GetType().GetCustomAttributes(typeof(pb_InspectorNameAttribute), true);
+				if (attrs.Length > 0)
+				{
+					pb_InspectorNameAttribute attr = (pb_InspectorNameAttribute)attrs[0];
+					if (!string.IsNullOrEmpty(attr.name))
+						panelLabelTitleString = attr.name;
+				}
 
-                    if (attr.name != null && attr.name.Length > 0)
-                    {
-                        panelLabelTitleString = attr.name; //set the title to the name set on the attribute
-                    }
-
-                }
-
-                GameObject panel = pb_GUIUtility.CreateLabeledVerticalPanel(panelLabelTitleString);
-                panel.transform.SetParent(inspectorScrollPanel.transform);
+				// create panel
+				GameObject panel = pb_GUIUtility.CreateLabeledVerticalPanel(panelLabelTitleString);
+				panel.transform.SetParent(inspectorScrollPanel.transform, false); // keep world scale
+				panel.transform.localScale = Vector3.one; // ensure local scale 1
 
 				pb_ComponentEditor inspector = null;
 
-				if( typeof(pb_ICustomEditor).IsAssignableFrom(component.GetType()) )
+				if (typeof(pb_ICustomEditor).IsAssignableFrom(component.GetType()))
 					inspector = ((pb_ICustomEditor)component).InstantiateInspector(component);
 				else
 					inspector = pb_ComponentEditorResolver.GetEditor(component);
 
-				inspector.transform.SetParent(panel.transform);
+				// set parent and local scale for inspector
+				inspector.transform.SetParent(panel.transform, false); // keep world scale
+				inspector.transform.localScale = Vector3.one;           // ensure local scale 1
 
 				componentEditors.Add(inspector);
 			}
 		}
+
+
 
 		void ClearInspector()
 		{

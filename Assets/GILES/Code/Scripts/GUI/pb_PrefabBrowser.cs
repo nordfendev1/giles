@@ -20,6 +20,7 @@ namespace GILES.Interface
 				GameObject icon = transform.gameObject.AddChild();
 				
 				pb_PrefabBrowserItemButton button = icon.AddComponent<pb_PrefabBrowserItemButton>();
+				button.transform.localScale = new Vector3(1f, 1f, 1f);
 				button.asset = go;
 				button.Initialize();
 			}

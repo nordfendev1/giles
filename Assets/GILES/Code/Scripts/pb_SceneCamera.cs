@@ -11,6 +11,7 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 namespace GILES
 {
@@ -55,40 +56,32 @@ namespace GILES
 
 		const int CURSOR_ICON_SIZE = 64;
 
-		const string INPUT_MOUSE_SCROLLWHEEL = "Mouse ScrollWheel";
-		const string INPUT_MOUSE_X = "Mouse X";
-		const string INPUT_MOUSE_Y = "Mouse Y";
-
-		const int LEFT_MOUSE = 0;
-		const int RIGHT_MOUSE = 1;
-		const int MIDDLE_MOUSE = 2;
-
 		const float MIN_CAM_DISTANCE = 1f;
 		const float MAX_CAM_DISTANCE = 100f;
 
 	#if USE_DELTA_TIME
 		public float moveSpeed = 15f;		///< How fast the camera position moves.
-		public float lookSpeed = 200f;		///< How fast the camera rotation adjusts.
-		public float orbitSpeed = 200f;		///< How fast the camera rotation adjusts.
+		public float lookSpeed = 1f;		///< How fast the camera rotation adjusts.
+		public float orbitSpeed = 1f;		///< How fast the camera rotation adjusts.
 		public float scrollModifier = 100f; ///< How fast the mouse scroll wheel affects distance from pivot.
 		public float zoomSpeed = .05f;
 	#else
 		public float moveSpeed = 15f;		///< How fast the camera position moves.
-		public float lookSpeed = 5f;		///< How fast the camera rotation adjusts.
-		public float orbitSpeed = 7f;		///< How fast the camera rotation adjusts.
-		public float scrollModifier = 100f; ///< How fast the mouse scroll wheel affects distance from pivot.
-		public float zoomSpeed = .1f;
+		public float lookSpeed = 1f;		///< How fast the camera rotation adjusts.
+		public float orbitSpeed = 1f;		///< How fast the camera rotation adjusts.
+		public float scrollModifier = 1f; ///< How fast the mouse scroll wheel affects distance from pivot.
+		public float zoomSpeed = .01f;
 	#endif
 
 		private bool eatMouse = false;
 
-		private Camera cam;
+		public Camera cam;
 
 		private Vector3 pivot = Vector3.zero;
 		public Vector3 GetPivot() { return pivot; }
 		private float distanceToCamera = 10f;
 
-		private Vector3 prev_mousePosition = Vector3.zero;	///< Store the mouse position from the last frame.  Used in calculating deltas for mouse movement.
+		private Vector2 prev_mousePosition = Vector2.zero;	///< Store the mouse position from the last frame.  Used in calculating deltas for mouse movement.
 		
 		private Rect mouseCursorRect = new Rect(0,0,CURSOR_ICON_SIZE,CURSOR_ICON_SIZE);
 		private Rect screenCenterRect = new Rect(0,0,CURSOR_ICON_SIZE,CURSOR_ICON_SIZE);
@@ -111,6 +104,7 @@ namespace GILES
 			pb_InputManager.AddKeyInUseDelegate( IsUsingKey );
 			
 			cam = GetComponent<Camera>();
+
 			distanceToCamera = Vector3.Distance(pivot, Camera.main.transform.position);
 		}
 
@@ -169,22 +163,27 @@ namespace GILES
 		void LateUpdate()
 		{
 
-			if(Input.GetMouseButtonUp(0) || Input.GetMouseButtonUp(1) || Input.GetMouseButtonUp(2))
+			if (Mouse.current.leftButton.wasReleasedThisFrame ||
+				Mouse.current.rightButton.wasReleasedThisFrame ||
+				Mouse.current.middleButton.wasReleasedThisFrame)
 			{
-				if(cameraState != ViewTool.None && OnCameraFinishMove != null)
+				if (cameraState != ViewTool.None && OnCameraFinishMove != null)
 					OnCameraFinishMove(this);
-				
+
 				currentActionValid = true;
 				eatMouse = false;
 			}
-			else
-			if(Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2))
+
+			else if (Mouse.current.leftButton.wasPressedThisFrame ||
+					 Mouse.current.rightButton.wasPressedThisFrame ||
+					 Mouse.current.middleButton.wasPressedThisFrame)
 			{
 				currentActionValid = CheckMouseOverGUI();
 			}
+
 			else
 			{
-				if(transform.hasChanged && OnCameraMove != null)
+				if (transform.hasChanged && OnCameraMove != null)
 				{
 					OnCameraMove(this);
 					transform.hasChanged = false;
@@ -202,123 +201,122 @@ namespace GILES
 				if( Vector3.Distance(transform.position, targetPosition) < .1f) zooming = false;
 			}
 
-			if( (Input.GetAxis(INPUT_MOUSE_SCROLLWHEEL) != 0f || (Input.GetMouseButton(RIGHT_MOUSE) && Input.GetKey(KeyCode.LeftAlt))) && CheckMouseOverGUI())
-			{
-				float delta = Input.GetAxis(INPUT_MOUSE_SCROLLWHEEL);
+			float scroll = Mouse.current.scroll.ReadValue().y;
 
-				if( Mathf.Approximately(delta, 0f) )
+			if ((scroll != 0f ||
+				 (Mouse.current.rightButton.isPressed && Keyboard.current.leftAltKey.isPressed))
+				&& CheckMouseOverGUI())
+			{
+				float delta = scroll;
+
+				if (Mathf.Approximately(delta, 0f))
 				{
 					cameraState = ViewTool.Dolly;
-					delta = pb_HandleUtility.CalcSignedMouseDelta(Input.mousePosition, prev_mousePosition);
-				}	
+					delta = pb_HandleUtility.CalcSignedMouseDelta(Mouse.current.position.ReadValue(), prev_mousePosition);
+				}
 
-				distanceToCamera -= delta * (distanceToCamera/MAX_CAM_DISTANCE) * scrollModifier;
+				distanceToCamera -= delta * (distanceToCamera / MAX_CAM_DISTANCE) * scrollModifier;
 				distanceToCamera = Mathf.Clamp(distanceToCamera, MIN_CAM_DISTANCE, MAX_CAM_DISTANCE);
 				transform.position = transform.localRotation * (Vector3.forward * -distanceToCamera) + pivot;
 			}
+
 
 			bool viewTool = editor == null || editor.EnableCameraControls();
 
 			/**
 			 * If the current tool isn't View, or no mouse button is pressed, record the mouse position then early exit.
 			 */
-			if(	!currentActionValid || (viewTool
-	#if !CONTROLLER
-				&& !Input.GetMouseButton(LEFT_MOUSE)
-				&& !Input.GetMouseButton(RIGHT_MOUSE)
-				&& !Input.GetMouseButton(MIDDLE_MOUSE)
-				&& !Input.GetKey(KeyCode.LeftAlt)
-	#endif
-				) )
-			{
-				Rect screen = new Rect(0,0,Screen.width,Screen.height);
 
-				if(screen.Contains(Input.mousePosition))
-					prev_mousePosition = Input.mousePosition;
-					
+			if (!currentActionValid || (viewTool
+#if !CONTROLLER
+				&& !Mouse.current.leftButton.isPressed
+				&& !Mouse.current.rightButton.isPressed
+				&& !Mouse.current.middleButton.isPressed
+				&& !Keyboard.current.leftAltKey.isPressed
+#endif
+				))
+			{
+				Rect screen = new Rect(0, 0, Screen.width, Screen.height);
+
+				Vector2 mousePos = Mouse.current.position.ReadValue();
+				if (screen.Contains(mousePos))
+					prev_mousePosition = mousePos;
+
 				return;
 			}
 
-			/**
-			  * Flying Hammer Style 
-			  */
-			if( Input.GetMouseButton(RIGHT_MOUSE) && !Input.GetKey(KeyCode.LeftAlt) )//|| Input.GetKey(KeyCode.LeftShift) )
+
+			// ==========================
+			// Look (Flying Hammer Style)
+			// ==========================
+			if (Mouse.current.rightButton.isPressed && !Keyboard.current.leftAltKey.isPressed)
 			{
 				cameraState = ViewTool.Look;
-
 				eatMouse = true;
 
-				// Rotation
-				float rot_x = Input.GetAxis(INPUT_MOUSE_X);
-				float rot_y = Input.GetAxis(INPUT_MOUSE_Y);
+				Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+				float rotX = mouseDelta.y * lookSpeed * Time.deltaTime; // pitch
+				float rotY = mouseDelta.x * lookSpeed * Time.deltaTime; // yaw
 
-				Vector3 eulerRotation = transform.localRotation.eulerAngles;
+				// Use quaternions to avoid gimbal lock
+				Quaternion yaw = Quaternion.AngleAxis(rotY, Vector3.up);
+				Quaternion pitch = Quaternion.AngleAxis(-rotX, transform.right);
 
-				#if USE_DELTA_TIME
-				eulerRotation.x -= rot_y * lookSpeed * Time.deltaTime; 	// Invert Y axis
-				eulerRotation.y += rot_x * lookSpeed * Time.deltaTime;
-				#else
-				eulerRotation.x -= rot_y * lookSpeed;
-				eulerRotation.y += rot_x * lookSpeed;
-				#endif
-				eulerRotation.z = 0f;
-				transform.localRotation = Quaternion.Euler(eulerRotation);
+				transform.rotation = yaw * transform.rotation;  // apply yaw first
+				transform.rotation = transform.rotation * pitch; // then pitch
 
-				// PositionHandle-- Always use delta time when flying
+				// Movement
 				float speed = moveSpeed * Time.deltaTime;
+				Vector2 move = new Vector2(
+					(Keyboard.current.dKey.isPressed ? 1 : 0) - (Keyboard.current.aKey.isPressed ? 1 : 0),
+					(Keyboard.current.wKey.isPressed ? 1 : 0) - (Keyboard.current.sKey.isPressed ? 1 : 0)
+				);
 
-				transform.position += transform.forward * speed * Input.GetAxis("Vertical");
-				transform.position += transform.right * speed * Input.GetAxis("Horizontal");
-				try {
-					transform.position += transform.up * speed * Input.GetAxis("CameraUp");
-				} catch {
-					Debug.LogWarning("CameraUp input is not configured.  Open \"Edit/Project Settings/Input\" and add an input named \"CameraUp\", mapping q and e to Negative and Positive buttons.");
-				}
+				transform.position += transform.forward * speed * move.y;
+				transform.position += transform.right * speed * move.x;
+
+				float verticalMove = 0f;
+				if (Keyboard.current.qKey.isPressed) verticalMove -= 1f;
+				if (Keyboard.current.eKey.isPressed) verticalMove += 1f;
+				transform.position += transform.up * speed * verticalMove;
 
 				pivot = transform.position + transform.forward * distanceToCamera;
 			}
-			else
-			/**
-			 * Orbit
-			 */
-			if(Input.GetKey(KeyCode.LeftAlt) && Input.GetMouseButton(LEFT_MOUSE))
+
+
+			// ========
+			// Orbit
+			// ========
+			if (Keyboard.current.leftAltKey.isPressed && Mouse.current.leftButton.isPressed)
 			{
 				cameraState = ViewTool.Orbit;
-
 				eatMouse = true;
 
-				float rot_x = Input.GetAxis(INPUT_MOUSE_X);
-				float rot_y = -Input.GetAxis(INPUT_MOUSE_Y);
+				Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+				float rotX = -mouseDelta.y * orbitSpeed * Time.deltaTime; // pitch
+				float rotY = mouseDelta.x * orbitSpeed * Time.deltaTime;   // yaw
 
-				Vector3 eulerRotation = transform.localRotation.eulerAngles;
+				// Rotate camera around pivot
+				Quaternion yaw = Quaternion.AngleAxis(rotY, Vector3.up);
+				Quaternion pitch = Quaternion.AngleAxis(rotX, transform.right);
 
-				if( (Mathf.Approximately(eulerRotation.x, 90f) && rot_y > 0f) ||
-					(Mathf.Approximately(eulerRotation.x, 270f) && rot_y < 0f) )
-					rot_y = 0f;
+				transform.rotation = yaw * transform.rotation;
+				transform.rotation = transform.rotation * pitch;
 
-				#if USE_DELTA_TIME
-				eulerRotation.x += rot_y * orbitSpeed * Time.deltaTime;
-				eulerRotation.y += rot_x * orbitSpeed * Time.deltaTime;
-				#else
-				eulerRotation.x += rot_y * orbitSpeed;
-				eulerRotation.y += rot_x * orbitSpeed;
-				#endif
-
-				eulerRotation.z = 0f;
-
-				transform.localRotation = Quaternion.Euler( eulerRotation );
-				transform.position = CalculateCameraPosition(pivot);
+				transform.position = pivot - transform.forward * distanceToCamera;
 			}
-			else
-			/**
-			 * Pan
-			 */
-			if(Input.GetMouseButton(MIDDLE_MOUSE) || (Input.GetMouseButton(LEFT_MOUSE) && viewTool ) )
+
+
+			// ======
+			// Pan
+			// ======
+			else if (Mouse.current.middleButton.isPressed || (Mouse.current.leftButton.isPressed && viewTool))
 			{
 				cameraState = ViewTool.Pan;
 
-				Vector2 delta = Input.mousePosition - prev_mousePosition;
-				
+				Vector2 mousePos = Mouse.current.position.ReadValue();
+				Vector2 delta = mousePos - prev_mousePosition;
+
 				delta.x = ScreenToWorldDistance(delta.x, distanceToCamera);
 				delta.y = ScreenToWorldDistance(delta.y, distanceToCamera);
 
@@ -328,7 +326,10 @@ namespace GILES
 				pivot = transform.position + transform.forward * distanceToCamera;
 			}
 
-			prev_mousePosition = Input.mousePosition;
+
+			// Update previous mouse position
+			prev_mousePosition = Mouse.current.position.ReadValue();
+
 		}
 
 		Vector3 CalculateCameraPosition(Vector3 target)

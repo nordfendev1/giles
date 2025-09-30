@@ -15,7 +15,8 @@ namespace GILES
 		readonly static System.Type[] BuiltinGizmos = new System.Type[]
 		{
 			typeof(pb_Gizmo_Light),
-			typeof(pb_Gizmo_Camera)
+			typeof(pb_Gizmo_Camera),
+			typeof(pb_Gizmo_Graphic)
 		};
 
 		private static Dictionary<Type, Type> gizmoLookup = null;
@@ -26,9 +27,11 @@ namespace GILES
 
 			foreach(Type t in BuiltinGizmos)
 			{
-				 pb_GizmoAttribute attrib = (pb_GizmoAttribute) ((IEnumerable<Attribute>) t.GetCustomAttributes(true)).FirstOrDefault(x => x is pb_GizmoAttribute);
-
-				 if(attrib != null)
+			pb_GizmoAttribute attrib = t.GetCustomAttributes(true)   // returns object[]
+										.OfType<pb_GizmoAttribute>()  // filters to only pb_GizmoAttribute
+										.FirstOrDefault();    
+										
+				 if (attrib != null)
 					gizmoLookup.Add(attrib.type, t);
 			}
 		}
@@ -122,14 +125,19 @@ namespace GILES
 
 		public static System.Type FindGizmoForType(Type type)
 		{
-			if(gizmoLookup == null)
+			if (gizmoLookup == null)
 				RebuildGizmoLookup();
 
 			Type result = null;
 
-			gizmoLookup.TryGetValue(type, out result);
 
-			return result;
+			foreach (var kvp in gizmoLookup)
+			{
+				if (kvp.Key.IsAssignableFrom(type)) // allows derived types
+					return kvp.Value;
+			}
+			return null;
+	
 		}
 	}
 }
